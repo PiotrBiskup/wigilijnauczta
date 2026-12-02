@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><title>Podgląd — Wigilijna Uczta</title>
+<style>
+  body{margin:0;background:#2a2a28;display:flex;gap:28px;padding:24px;align-items:flex-start;font-family:Georgia,serif;color:#ddd}
+  figure{margin:0} figcaption{font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;color:#cbb58a}
+  iframe{border:0;background:#fff;border-radius:22px;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+</style></head><body>
+<script>
+  // ?f=stol.html|390|2400|Pełny stół&f=...
+  const fs = new URLSearchParams(location.search).getAll('f');
+  document.body.innerHTML = fs.map(s => { const [src,w,h,cap] = s.split('|');
+    return `<figure><figcaption>${cap||src}</figcaption><iframe src="${src}" width="${w}" height="${h}"></iframe></figure>`; }).join('');
+</script></body></html>

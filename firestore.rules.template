@@ -1,0 +1,53 @@
+rules_version = '2';
+// Rendered to firestore.rules by scripts/deploy-rules.mjs.
+// __EVENT_ID__ = sha256(salt + password); it is never committed.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function people() {
+      return ['Inga', 'Krystian', 'Julian', 'Gosia', 'Paweł', 'Ela', 'Tomek', 'Stefan',
+              'Anita', 'Oskar', 'Piotr', 'Michał', 'Emilia', 'Hubert', 'Ania', 'Asia'];
+    }
+    function categories() {
+      return ['przystawki', 'zupy', 'pierogi', 'ryby', 'dodatki', 'salatki',
+              'sosy', 'warzywa', 'pieczywo', 'desery', 'napoje', 'inne'];
+    }
+    function units() {
+      return ['szt.', 'porcje', 'kg', 'g', 'l', 'ml', 'blachy', 'słoiki', 'butelki', 'komplet'];
+    }
+    function optNumber(d, k) { return d.get(k, null) == null || (d[k] is number && d[k] >= 0 && d[k] < 10000); }
+    function optString(d, k) { return d.get(k, null) == null || (d[k] is string && d[k].size() <= 40); }
+
+    function validDish(d) {
+      return d.keys().hasOnly(['name', 'category', 'cook', 'qty', 'unit', 'servings', 'illustration',
+                               'tags', 'note', 'createdBy', 'updatedBy', 'createdAt', 'updatedAt'])
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 80
+        && d.category in categories()
+        && d.cook in people()
+        && d.qty is number && d.qty >= 0 && d.qty < 100000
+        && d.unit in units()
+        && optNumber(d, 'servings')
+        && optString(d, 'illustration')
+        && d.tags is list && d.tags.size() <= 8
+        && d.note is string && d.note.size() <= 300
+        && d.createdBy in people() && d.updatedBy in people();
+    }
+
+    match /events/__EVENT_ID__ {
+      allow get: if true;
+
+      match /dishes/{dishId} {
+        allow read, delete: if true;
+        allow create, update: if validDish(request.resource.data);
+      }
+
+      match /votes/{person} {
+        allow read: if true;
+        allow write: if person in people()
+          && request.resource.data.keys().hasOnly(['answers', 'updatedAt'])
+          && request.resource.data.answers is map
+          && request.resource.data.answers.size() <= 300;
+      }
+    }
+  }
+}
