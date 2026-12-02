@@ -46,8 +46,8 @@ function wreathSVG() {
   }
   for (let i = 0; i < 4; i++) { const a = i / 4 * Math.PI * 2 + Math.PI / 4; g += candle(80 + Math.cos(a) * 50, 80 + Math.sin(a) * 50, 6); }
   g += `<path d="M80 128 q-14 -10 -20 2 q6 10 20 -2 q14 -10 20 2 q-6 10 -20 -2 M80 128 l-8 18 M80 128 l8 18" stroke="${C.gold}" stroke-width="3" fill="${C.goldL}" stroke-linejoin="round"/>`;
-  g += `<text x="80" y="76" text-anchor="middle" font-family="Pinyon Script, cursive" font-size="17" fill="${C.burgundy}">Wesołych</text><text x="80" y="95" text-anchor="middle" font-family="Pinyon Script, cursive" font-size="17" fill="${C.burgundy}">Świąt</text>`;
-  return `<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg"><circle cx="80" cy="80" r="34" fill="#f5efe2" opacity=".92"/><circle cx="80" cy="80" r="31" fill="none" stroke="${C.gold}" stroke-width=".8"/>${g}</svg>`;
+  g += `<text x="80" y="78" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-weight="700" font-size="21" fill="${C.burgundy}">Wesołych</text><text x="80" y="99" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-weight="700" font-size="21" fill="${C.burgundy}">Świąt</text>`;
+  return `<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg"><circle cx="80" cy="80" r="38" fill="#f5efe2" opacity=".96"/><circle cx="80" cy="80" r="35" fill="none" stroke="${C.gold}" stroke-width=".8"/>${g}</svg>`;
 }
 
 function decorSVG(kind) {
